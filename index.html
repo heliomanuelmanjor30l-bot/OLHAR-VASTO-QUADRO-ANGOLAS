@@ -355,7 +355,7 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 
 </div>
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
-<p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 480px">Escolhe a quantidade de fotos, envia-nos as imagens e o teu álbum fica pronto em 5 a 6 dias, no máximo.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 480px">Escolhe o formato do álbum, indica quantos queres e vê o total antes de adicionar ao carrinho. Produção até 5 a 6 dias, no máximo.</p>
 <a href="https://wa.me/244954867643?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Olhar%20Vasto." style="display: inline-block; background: #10281E; color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 16px 28px; text-decoration: none; border-radius: 6px">Encomendar o meu álbum</a>
 </div>
 </div>
@@ -725,9 +725,15 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 .ov-cart-add,.ov-checkout-btn{border:0;background:#C08A57;color:#10281E;font:600 14px Inter, sans-serif;padding:13px 18px;border-radius:6px;cursor:pointer;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
 .ov-cart-add:hover,.ov-checkout-btn:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 8px 22px #10281e22}
 .ov-cart-add:disabled{opacity:.5;cursor:not-allowed}
+.ov-size-option:disabled{opacity:.5;cursor:not-allowed}
 .ov-cart-add.ov-added::after,.ov-size-option.ov-added::after{content:" ✓"}
 button.ov-size-option{width:100%;text-align:left;cursor:pointer;font-family:inherit}
 .ov-row-add{margin:0 0 10px 0;padding:9px 14px;font-size:13px}
+.ov-quantity-choice{display:flex;flex-direction:column;gap:8px;min-width:0;width:100%;box-sizing:border-box}
+.ov-quantity-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px}
+.ov-quantity-controls label{font-weight:600}
+.ov-quantity-controls input{width:76px;box-sizing:border-box;border:1px solid #CFC5B8;border-radius:6px;padding:8px;background:#fff;color:#10281E;font:400 14px Inter,sans-serif}
+.ov-quantity-total{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .ov-cart-fab{position:fixed;z-index:998;right:22px;bottom:22px;border:0;border-radius:999px;background:#10281E;color:#F5F1EA;padding:14px 18px;box-shadow:0 8px 30px #0003;cursor:pointer;font:600 14px Inter,sans-serif;display:flex;align-items:center;gap:9px}
 .ov-cart-fab b{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:99px;background:#C08A57;color:#10281E}
 .ov-cart-backdrop{position:fixed;inset:0;z-index:999;background:#08150fcc;backdrop-filter:blur(3px)}
@@ -774,6 +780,64 @@ button.ov-size-option{width:100%;text-align:left;cursor:pointer;font-family:inhe
 
   polaroidQuantity.addEventListener('input',updatePolaroidPackage);
   updatePolaroidPackage();
+
+  function initializeQuantityControls(selector,labelText,singular,plural){
+    document.querySelectorAll(selector).forEach(button=>{
+      const unitPrice=Number(button.dataset.price);
+      const productName=button.dataset.product;
+      if(!productName||!Number.isSafeInteger(unitPrice)||unitPrice<=0)return;
+
+      const wrapper=document.createElement('div');
+      wrapper.className='ov-quantity-choice';
+      const controls=document.createElement('div');
+      controls.className='ov-quantity-controls';
+      const label=document.createElement('label');
+      label.textContent=labelText;
+      const input=document.createElement('input');
+      input.type='number';
+      input.min='1';
+      input.max='999';
+      input.step='1';
+      input.value='1';
+      input.inputMode='numeric';
+      input.setAttribute('aria-label',`${labelText} para ${productName}`);
+      const total=document.createElement('span');
+      total.className='ov-quantity-total';
+      total.setAttribute('aria-live','polite');
+      controls.append(label,input,total);
+
+      function update(){
+        const quantity=Number(input.value);
+        const valid=Number.isSafeInteger(quantity)&&quantity>=1&&quantity<=999;
+        const amount=unitPrice*quantity;
+        button.disabled=!valid;
+        button.dataset.quantity=valid?String(quantity):'0';
+        if(!valid){
+          input.setAttribute('aria-invalid','true');
+          total.textContent='Escolhe uma quantidade entre 1 e 999.';
+          return;
+        }
+
+        input.removeAttribute('aria-invalid');
+        total.textContent=`Total: ${quantity} × ${money(unitPrice)} = ${money(amount)}.`;
+        button.setAttribute('aria-label',`${productName}: ${quantity} ${quantity===1?singular:plural}, total ${money(amount)}`);
+        if(!button.classList.contains('ov-size-option')){
+          button.textContent=`Adicionar ${quantity} ${quantity===1?singular:plural} · ${money(amount)}`;
+        }
+      }
+
+      input.addEventListener('input',update);
+      button.parentNode.insertBefore(wrapper,button);
+      wrapper.append(controls,button);
+      update();
+    });
+  }
+
+  initializeQuantityControls('#revelacao-fotos .ov-add-product','Quantidade de fotografias','fotografia','fotografias');
+  initializeQuantityControls('#quadros-personalizados .ov-add-product','Quantidade de quadros','quadro','quadros');
+  initializeQuantityControls('#quadros .ov-cart-add','Quantidade de unidades','unidade','unidades');
+  initializeQuantityControls('#quadro-polaroide .ov-cart-add','Quantidade de quadros','quadro','quadros');
+  initializeQuantityControls('#album .ov-cart-add','Número de álbuns','álbum','álbuns');
 
   try{
     const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
@@ -871,15 +935,20 @@ button.ov-size-option{width:100%;text-align:left;cursor:pointer;font-family:inhe
   function add(button){
     const name=button.dataset.product;
     const price=Number(button.dataset.price);
+    const quantity=Number(button.dataset.quantity||1);
     const detail=button.dataset.detail||'';
-    if(!name||!Number.isSafeInteger(price)||price<=0)return;
+    if(!name||!Number.isSafeInteger(price)||price<=0||!Number.isSafeInteger(quantity)||quantity<=0||quantity>999)return;
     const id=name+'|'+price;
     const existing=cart.find(item=>item.id===id);
     if(existing){
-      if(existing.qty>=999)return;
-      existing.qty++;
+      if(existing.qty+quantity>999){
+        const total=button.closest('.ov-quantity-choice')?.querySelector('.ov-quantity-total');
+        if(total)total.textContent='O carrinho permite até 999 unidades deste produto.';
+        return;
+      }
+      existing.qty+=quantity;
     }else{
-      cart.push({id,name,price,detail,qty:1});
+      cart.push({id,name,price,detail,qty:quantity});
     }
     render();
     button.classList.add('ov-added');
