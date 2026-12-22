@@ -69,6 +69,9 @@ a{transition:opacity .18s ease}
 .ov-featured-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .ov-featured h2{margin:8px 0 0;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,5vw,46px);line-height:1.05}
 .ov-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ov-media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ov-media-grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;box-shadow:0 12px 28px rgba(15,42,51,.14)}
+.ov-media-grid img:hover{filter:saturate(1.06)}
 .ov-work{position:relative;overflow:hidden;margin:0;background:#F5F1EA;border-radius:8px;isolation:isolate}
 .ov-work a{display:block;overflow:hidden}
 .ov-work img{display:block;width:100%;height:320px;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .5s ease}
@@ -78,22 +81,26 @@ a{transition:opacity .18s ease}
 .ov-all-link{display:inline-flex;align-items:center;gap:10px;color:#10281E;text-decoration:none;font-weight:700;border-bottom:1px solid #C08A57;padding-bottom:5px}
 .ov-all-link span{transition:transform .2s ease}
 .ov-all-link:hover span{transform:translateX(5px)}
-.ov-reveal,.ov-section-reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.ov-reveal,.ov-section-reveal,.ov-media-reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .ov-reveal,.js .ov-section-reveal{opacity:0;transform:translateY(22px)}
 .js .ov-reveal.is-visible,.js .ov-section-reveal.is-visible{opacity:1;transform:translateY(0)}
+.js .ov-media-reveal{opacity:0;transform:translateY(14px) scale(.97);transition-delay:var(--ov-media-delay,0ms)}
+.js .ov-media-reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.js .ov-work:hover .ov-media-reveal.is-visible{transform:scale(1.055)}
 .js .ov-section-reveal{transition-delay:var(--ov-section-delay,0ms)}
 .ov-work:nth-child(2){transition-delay:.08s}.ov-work:nth-child(3){transition-delay:.16s}.ov-work:nth-child(4){transition-delay:.24s}
 @keyframes ov-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@media(max-width:900px){.ov-featured{padding:58px 24px}.ov-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-work img{height:290px}}
+@media(max-width:900px){.ov-featured{padding:58px 24px}.ov-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-work img{height:290px}}
 @media(max-width:600px){.ov-featured{padding:44px 16px}.ov-gallery{gap:12px}.ov-work img{height:220px}.ov-work figcaption{padding:11px;font-size:12px}.ov-featured-head{align-items:start}}
 @media(max-width:380px){.ov-gallery{grid-template-columns:1fr}.ov-work img{height:280px}}
-@media(prefers-reduced-motion:reduce){.ov-reveal,.ov-section-reveal,.ov-work img,.ov-all-link span{transition:none!important}.js .ov-reveal,.js .ov-section-reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ov-reveal,.ov-section-reveal,.ov-media-reveal,.ov-work img,.ov-all-link span{transition:none!important}.js .ov-reveal,.js .ov-section-reveal,.js .ov-media-reveal{opacity:1;transform:none}}
 /* Opcoes de tamanho dos quadros: cada linha abre o WhatsApp com o pedido identificado */
 .ov-size-option{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;border:1px solid transparent;border-radius:8px;background:#EBE4D8;color:#10281E;text-decoration:none;transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;position:relative;overflow:hidden}
 .ov-size-option:hover,.ov-size-option:focus-visible{transform:translateY(-3px);background:#F5F1EA;border-color:#C08A57;box-shadow:0 10px 24px rgba(16,40,30,.12);color:#10281E;outline:none}
 .ov-size-option:active{transform:scale(.985)}
 .ov-size-option.is-featured{background:#9B6A42;color:#fff}
 .ov-size-option.is-featured:hover,.ov-size-option.is-featured:focus-visible{background:#855735;color:#fff}
+.ov-print-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ov-size-name{flex:1 1 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px}
 .ov-size-dimension{flex:1 1 0;font-size:16px}
 .ov-size-price{flex:1 1 0;text-align:right;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -102,6 +109,7 @@ a{transition:opacity .18s ease}
 .ov-size-option:hover .ov-size-cta,.ov-size-option:focus-visible .ov-size-cta{animation:ov-cta-pulse .8s ease-in-out infinite alternate}
 @keyframes ov-cta-pulse{from{transform:scale(1)}to{transform:scale(1.045)}}
 @media(max-width:600px){.ov-size-option{gap:8px;padding:13px 10px;flex-wrap:wrap}.ov-size-name{font-size:19px;flex:0 0 18%}.ov-size-dimension{font-size:13px;flex:1 1 30%}.ov-size-price{font-size:16px;flex:0 0 auto}.ov-size-cta{margin-left:auto;padding:6px 8px;font-size:11px}}
+@media(max-width:600px){.ov-print-options{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ov-size-option,.ov-size-cta{transition:none!important;animation:none!important}}
 </style>
 
@@ -162,7 +170,7 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 <div class="ov-hero-premium" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: 48px 48px 72px; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A5A34">Fotos personalizadas em Luanda</div>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance">As tuas melhores fotos, prontas em 24 horas.</h1>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance">As tuas melhores fotos, transformadas em memórias para sempre.</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 520px">Quadros, polaroids e álbuns feitos com as tuas fotos. Serviço 100% online: pedes pelo WhatsApp e recebes por entrega. A montagem é grátis.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="https://wa.me/244954867643?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Olhar%20Vasto." style="display: inline-block; background: #10281E; color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 16px 28px; text-decoration: none; border-radius: 6px">Fazer o meu pedido</a>
@@ -171,8 +179,8 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 </div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
 <div style="position: relative; width: 100%; max-width: 440px">
-<img src="imagens/01-moldura-preta-a4-com-foto-de-casal-de-br.jpg" alt="Moldura preta A4 com foto de casal de branco" style="display: block; width: 100%; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 24px 48px rgba(15, 42, 51, 0.25)">
-<img src="imagens/02-foto-polaroide-personalizada.jpg" alt="Foto polaroide personalizada" style="position: absolute; right: -12px; bottom: -28px; width: 34%; aspect-ratio: 3 / 4; object-fit: cover; border: 6px solid #FFFFFF; box-shadow: 0 12px 28px rgba(15, 42, 51, 0.3); transform: rotate(5deg)">
+<img src="Quadro metalico/Quadro metalico.jpeg" alt="Quadro personalizado com moldura preta sobre uma mesa" style="display: block; width: 100%; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 24px 48px rgba(15, 42, 51, 0.25)">
+<img src="polaroide/WhatsApp Image 2026-11-15 at 02.32.57 (2).jpeg" alt="Fotografia polaroide personalizada" style="position: absolute; right: -12px; bottom: -28px; width: 34%; aspect-ratio: 3 / 4; object-fit: cover; border: 6px solid #FFFFFF; box-shadow: 0 12px 28px rgba(15, 42, 51, 0.3); transform: rotate(5deg)">
 </div>
 </div>
 </div>
@@ -232,7 +240,7 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 
 <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div style="background: #EBE4D8; padding: 32px; display: flex; justify-content: center">
-<img src="imagens/01-moldura-preta-a4-com-foto-de-casal-de-br.jpg" alt="Moldura preta A4 com foto de casal" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
+<img src="Quadro metalico/Quadro metalico.jpeg" alt="Quadro personalizado com moldura preta" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
 </div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">Quadros com moldura</h3>
 <p style="margin: 0; line-height: 1.6">Moldura preta A4 com a tua foto montada. A montagem é grátis.</p>
@@ -241,7 +249,7 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 
 <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div style="background: #EBE4D8; padding: 32px; display: flex; justify-content: center">
-<img src="imagens/03-quadro-digital-personalizado-com-colagem.jpg" alt="Quadro digital personalizado com colagem de fotos" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
+<img src="Quadro Digital/Sua história merece estar na parede. (1).jpg" alt="Quadro personalizado com fotografia e moldura" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
 </div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">Quadros digitais</h3>
 <p style="margin: 0; line-height: 1.6">Quadros sem moldura, do A6 ao A1.</p>
@@ -249,8 +257,9 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 </div>
 
 <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="background: #EBE4D8; padding: 32px; flex: 0 0 auto; min-height: 227px; display: flex; align-items: center; justify-content: center">
-<span style="background: #10281E; color: #FFFFFF; font-weight: 600; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 16px; border-radius: 6px">Esgotado</span>
+<div style="background: #EBE4D8; padding: 24px; flex: 0 0 auto; min-height: 227px; display: flex; align-items: center; justify-content: center; position: relative">
+<img src="Mini Album/Screenshot_20261222_165737_WhatsAppBusiness.jpg.jpeg" alt="Mini álbum personalizado com 22 fotografias" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
+<span style="position: absolute; top: 18px; right: 12px; background: #10281E; color: #FFFFFF; font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 10px; border-radius: 6px">Esgotado</span>
 </div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">Mini Álbum</h3>
 <p style="margin: 0; line-height: 1.6">22 fotos, 10 × 15 cm, com capa personalizada.</p>
@@ -259,7 +268,7 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 
 <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div style="background: #EBE4D8; padding: 32px; display: flex; justify-content: center">
-<img src="imagens/02-foto-polaroide-personalizada.jpg" alt="Foto polaroide personalizada seguida na mão" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
+<img src="polaroide/WhatsApp Image 2026-11-15 at 02.32.57 (2).jpeg" alt="Fotografia polaroide personalizada" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
 </div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">Polaroids</h3>
 <p style="margin: 0; line-height: 1.6">As tuas fotos no formato polaroid, para guardar, colar numa parede ou oferecer.</p>
@@ -268,7 +277,7 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 
 <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div style="background: #EBE4D8; padding: 32px; display: flex; justify-content: center">
-<img src="imagens/04-album-3d-com-foto-na-capa-seguro-na-mao.jpg" alt="Álbum 3D com foto na capa, seguro na mão" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
+<img src="Album 3D personalizado/As melhores histórias merecem um lugar especial. ❤️Transforme os seus momentos inesquecíveis num (1).jpg" alt="Álbum 3D personalizado com fotografia na capa" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
 </div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">Álbum 3D</h3>
 <p style="margin: 0; line-height: 1.6">Mais do que fotos: histórias em forma de álbum, de 50 a 200 fotos.</p>
@@ -277,7 +286,7 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 
 <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div style="background: #EBE4D8; padding: 32px; display: flex; justify-content: center">
-<img src="imagens/05-calendario-personalizado-de-mesa-com-sup.jpg" alt="Calendário personalizado de mesa com suporte de madeira" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
+<img src="Calendario personalizado/Calendário Personalizado %23calendario Encomenda já.jpg" alt="Calendário personalizado de mesa com fotografia" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
 </div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">Calendários</h3>
 <p style="margin: 0; line-height: 1.6">12 fotos para os 12 meses do ano, com suporte para o calendário.</p>
@@ -286,11 +295,20 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 
 <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div style="background: #EBE4D8; padding: 32px; display: flex; justify-content: center">
-<img src="imagens/06-quadro-de-cortica-com-9-fotos-polaroide.jpg" alt="Quadro de cortiça com 9 fotos polaroide penduradas com molas" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
+<img src="Quadro polarizado/Transforme os seus momentos mais especiais em um quadro cheio de memórias.9 fotos polaroide que .jpg" alt="Quadro de cortiça com nove fotografias polaroide" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
 </div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">Quadro polaroide</h3>
 <p style="margin: 0; line-height: 1.6">9 fotos polaroide penduradas com molas num quadro de cortiça.</p>
 <a href="#quadro-polaroide" style="font-size: 14px; font-weight: 600; text-decoration: none">Ver detalhes · 13.000 Kz</a>
+</div>
+
+<div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #EBE4D8; padding: 32px; display: flex; justify-content: center">
+<img src="revelação de fotos normais/WhatsApp Image 2026-11-15 at 02.32.56 (2).jpeg" alt="Fotografias reveladas em vários formatos" style="width: 170px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 10px 24px rgba(15, 42, 51, 0.25)">
+</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">Revelação de fotos</h3>
+<p style="margin: 0; line-height: 1.6">Fotografias reveladas em vários formatos, da polaroide ao A0+.</p>
+<a href="#revelacao-fotos" style="font-size: 14px; font-weight: 600; text-decoration: none">Desde 350 Kz · ver formatos</a>
 </div>
 
 </div>
@@ -304,10 +322,10 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A5A34">Álbum 3D</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance">Mais do que fotos. São histórias em forma de álbum.</h2>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<img src="imagens/07-capa-do-album-3d-com-retrato-a-preto-e-b.jpg" alt="Capa do álbum 3D com retrato a preto e branco" style="flex: 1 1 240px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/08-lombada-do-album-3d-vista-de-lado.jpg" alt="Lombada do álbum 3D vista de lado" style="flex: 1 1 240px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/04-album-3d-com-foto-na-capa-seguro-na-mao.jpg" alt="Álbum 3D com foto a cores na capa, seguro na mão" style="flex: 1 1 240px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
+<div class="ov-media-grid">
+<img src="Album 3D personalizado/As melhores histórias merecem um lugar especial. ❤️Transforme os seus momentos inesquecíveis num.jpg" alt="Álbum 3D personalizado com fotografia na capa" loading="lazy" decoding="async">
+<img src="Album 3D personalizado/As melhores histórias merecem um lugar especial. ❤️Transforme os seus momentos inesquecíveis num (1).jpg" alt="Exemplo de álbum 3D personalizado" loading="lazy" decoding="async">
+<img src="Album 3D personalizado/As melhores histórias merecem um lugar especial. ❤️Transforme os seus momentos inesquecíveis num (2).jpg" alt="Álbum personalizado com capa fotográfica" loading="lazy" decoding="async">
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px">
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column">
@@ -377,10 +395,10 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A5A34">Montagem grátis</div>
 <a href="https://wa.me/244954867643?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Olhar%20Vasto." style="display: inline-block; background: #10281E; color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 16px 28px; text-decoration: none; border-radius: 6px; align-self: flex-start">Pedir o meu quadro</a>
 </div>
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px">
-<img src="imagens/03-quadro-digital-personalizado-com-colagem.jpg" alt="Quadro personalizado com colagem de fotos e título Os Meus 2.0" style="flex: 1 1 240px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/09-quadro-personalizado-com-moldura-dourada.jpg" alt="Quadro personalizado com moldura dourada e foto de casal" style="flex: 1 1 240px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/10-quadro-personalizado-com-colagem-de-foto.jpg" alt="Quadro personalizado com colagem de fotos a preto e branco" style="flex: 1 1 240px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
+<div class="ov-media-grid" style="flex: 1 1 400px; min-width: 0">
+<img src="Quadro Digital/Sua história merece estar na parede..jpg" alt="Quadro personalizado com fotografia em destaque" loading="lazy" decoding="async">
+<img src="Quadro Digital/Sua história merece estar na parede. (1).jpg" alt="Quadro personalizado com composição fotográfica" loading="lazy" decoding="async">
+<img src="Quadro Digital/Sua história merece estar na parede. (2).jpg" alt="Exemplo de quadro personalizado" loading="lazy" decoding="async">
 </div>
 </div>
 </div>
@@ -402,15 +420,20 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 <button type="button" class="ov-cart-add" data-product="Moldura A4" data-price="10000" data-detail="Quadro com moldura A4">Adicionar ao carrinho · 10.000 Kz</button>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<img src="imagens/01-moldura-preta-a4-com-foto-de-casal-de-br.jpg" alt="Moldura preta A4 de frente com foto de casal" style="flex: 1 1 180px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/11-moldura-preta-a4-vista-de-lado.jpg" alt="Moldura preta A4 vista de lado" style="flex: 1 1 180px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/12-pormenor-da-moldura-preta-com-margem-bra.jpg" alt="Pormenor da moldura preta com margem branca" style="flex: 1 1 180px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/13-moldura-preta-a4-com-foto-a-preto-e-bran.jpg" alt="Moldura preta A4 com foto a preto e branco" style="flex: 1 1 180px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/14-moldura-preta-a4-em-cima-de-uma-mesa.jpg" alt="Moldura preta A4 em cima de uma mesa" style="flex: 1 1 180px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
+<div class="ov-media-grid">
+<img src="Quadro metalico/Quadro metalico.jpeg" alt="Quadro personalizado com moldura preta" loading="lazy" decoding="async">
+<img src="Quadro metalico/Screenshot_20261222_165755_WhatsAppBusiness.jpg.jpeg" alt="Quadro personalizado com moldura dourada" loading="lazy" decoding="async">
+<img src="Quadro metalico/Screenshot_20261222_165811_WhatsAppBusiness.jpg.jpeg" alt="Composição de quadros personalizados na parede" loading="lazy" decoding="async">
+<img src="Quadro metalico/Screenshot_20261222_165949_WhatsAppBusiness.jpg.jpeg" alt="Retrato personalizado em moldura dourada" loading="lazy" decoding="async">
+<img src="Quadro metalico/WhatsApp Image 2026-11-15 at 02.32.55.jpeg" alt="Exemplo de fotografia personalizada em quadro" loading="lazy" decoding="async">
+<img src="Quadro metalico/WhatsApp Image 2026-11-15 at 02.32.57 (1).jpeg" alt="Quadro personalizado com fotografia" loading="lazy" decoding="async">
 </div>
 <div id="conjunto-a3" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 40px; border-top: 1px solid #D8CFC0">
-<img src="imagens/15-conjunto-de-4-molduras-pretas-com-fotos.jpg" alt="Conjunto de 4 molduras pretas com fotos a preto e branco numa parede" style="flex: 1 1 300px; min-width: 0; max-width: 440px; aspect-ratio: 3 / 4; object-fit: cover">
+<div class="ov-media-grid" style="flex: 1 1 420px; min-width: 0">
+<img src="conjunto de molduras/WhatsApp Image 2026-11-15 at 02.32.55 (2).jpeg" alt="Conjunto de quadros personalizados numa parede" loading="lazy" decoding="async">
+<img src="conjunto de molduras/WhatsApp Image 2026-11-15 at 02.35.18 (1).jpeg" alt="Composição de molduras para fotografias" loading="lazy" decoding="async">
+<img src="conjunto de molduras/WhatsApp Image 2026-11-15 at 02.35.18 (2).jpeg" alt="Conjunto de molduras personalizadas" loading="lazy" decoding="async">
+</div>
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A5A34">Conjunto de 4 quadros A3</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance">Uma parede inteira de memórias.</h2>
@@ -447,11 +470,11 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 </div>
 <button type="button" class="ov-cart-add" data-product="Quadro polaroide" data-price="13000" data-detail="Quadro de cortiça com 9 fotos polaroide">Adicionar ao carrinho · 13.000 Kz</button>
 </div>
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px">
-<img src="imagens/16-quadro-polaroide-de-cortica-com-9-fotos.jpg" alt="Quadro polaroide de cortiça com 9 fotos seguro na mão" style="flex: 1 1 180px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/06-quadro-de-cortica-com-9-fotos-polaroide.jpg" alt="Pormenor das molas e dos fios do quadro polaroide" style="flex: 1 1 180px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/17-quadro-polaroide-de-frente-com-9-fotos.jpg" alt="Quadro polaroide de frente com 9 fotos" style="flex: 1 1 180px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/18-quadro-polaroide-visto-de-lado.jpg" alt="Quadro polaroide visto de lado" style="flex: 1 1 180px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
+<div class="ov-media-grid" style="flex: 1 1 400px; min-width: 0">
+<img src="Quadro polarizado/Momentos passam, mas as memórias ficam.Guarde os seus melhores momentos neste quadro polaroide p.jpg" alt="Quadro de cortiça personalizado com fotografias polaroide" loading="lazy" decoding="async">
+<img src="Quadro polarizado/Momentos passam, mas as memórias ficam.Guarde os seus melhores momentos neste quadro polaroide p (1).jpg" alt="Exemplo de quadro de cortiça com memórias" loading="lazy" decoding="async">
+<img src="Quadro polarizado/Momentos passam, mas as memórias ficam.Guarde os seus melhores momentos neste quadro polaroide p (2).jpg" alt="Quadro personalizado com fotografias e molas" loading="lazy" decoding="async">
+<img src="Quadro polarizado/Transforme os seus momentos mais especiais em um quadro cheio de memórias.9 fotos polaroide que .jpg" alt="Quadro polaroide com nove fotografias" loading="lazy" decoding="async">
 </div>
 </div>
 </div>
@@ -460,8 +483,8 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 <div id="polaroids" style="padding: 72px 48px">
 <div style="max-width: 1184px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px">
 <div style="flex: 1 1 320px; min-width: 0; max-width: 520px; display: flex; flex-wrap: wrap; gap: 16px">
-<img src="imagens/02-foto-polaroide-personalizada.jpg" alt="Foto polaroide personalizada seguida na mão" style="flex: 1 1 200px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/19-polaroide-personalizada-com-retrato-e-co.jpg" alt="Polaroide personalizada com retrato e coração" style="flex: 1 1 200px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
+<img src="polaroide/WhatsApp Image 2026-11-15 at 02.32.57 (2).jpeg" alt="Fotografia polaroide personalizada" style="flex: 1 1 200px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover" loading="lazy" decoding="async">
+<img src="trabalhos/fotos/polaroids-natal-02.jpg" alt="Coleção de fotografias polaroide impressas" style="flex: 1 1 200px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover" loading="lazy" decoding="async">
 </div>
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 12px">
@@ -528,20 +551,52 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 </div>
 <button type="button" class="ov-cart-add" data-product="Calendário personalizado" data-price="5000" data-detail="12 fotos, suporte incluído">Adicionar ao carrinho · 5.000 Kz</button>
 </div>
-<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px">
-<img src="imagens/20-calendario-horizontal-com-foto-de-pai-e.jpg" alt="Calendário horizontal com foto de pai e bebé e suporte de madeira" style="flex: 1 1 200px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
-<img src="imagens/05-calendario-personalizado-de-mesa-com-sup.jpg" alt="Calendário vertical com foto de família e suporte de madeira" style="flex: 1 1 200px; min-width: 0; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
+<div class="ov-media-grid" style="flex: 1 1 360px; min-width: 0">
+<img src="Calendario personalizado/Calendário Personalizado %23calendario Encomenda já.jpg" alt="Calendário personalizado de mesa" loading="lazy" decoding="async">
+<img src="Calendario personalizado/Calendário Personalizado %23calendario Encomenda já (1).jpg" alt="Exemplo de calendário personalizado" loading="lazy" decoding="async">
+<img src="Calendario personalizado/Screenshot_20261222_165930_WhatsAppBusiness.jpg.jpeg" alt="Calendário de mesa personalizado com suporte" loading="lazy" decoding="async">
+<img src="Calendario personalizado/Screenshot_20261222_165937_WhatsAppBusiness.jpg.jpeg" alt="Calendário horizontal personalizado" loading="lazy" decoding="async">
 </div>
 </div>
 </div>
+
+<!-- Revelação de fotografias -->
+<section id="revelacao-fotos" style="background: #FFFFFF; padding: 72px 48px">
+<div style="max-width: 1184px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A5A34">Revelação de fotografias</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance">As tuas memórias, impressas para guardar.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Fotografias reveladas sem moldura. Estes formatos têm preços diferentes dos quadros personalizados; prazo indicado para a revelação: até 42 horas.</p>
+</div>
+<div class="ov-print-options">
+<button type="button" class="ov-size-option ov-add-product" data-product="Revelação normal · A7 Polaroide" data-price="350" data-detail="Fotografia polaroide"><span class="ov-size-name">A7</span><span class="ov-size-dimension">Polaroide</span><span class="ov-size-price">350 Kz</span><span class="ov-size-cta">Adicionar <span aria-hidden="true">＋</span></span></button>
+<button type="button" class="ov-size-option ov-add-product" data-product="Revelação normal · A6" data-price="600" data-detail="10 × 16 cm"><span class="ov-size-name">A6</span><span class="ov-size-dimension">10 × 16 cm</span><span class="ov-size-price">600 Kz</span><span class="ov-size-cta">Adicionar <span aria-hidden="true">＋</span></span></button>
+<button type="button" class="ov-size-option ov-add-product" data-product="Revelação normal · A5" data-price="1000" data-detail="15 × 22 cm"><span class="ov-size-name">A5</span><span class="ov-size-dimension">15 × 22 cm</span><span class="ov-size-price">1.000 Kz</span><span class="ov-size-cta">Adicionar <span aria-hidden="true">＋</span></span></button>
+<button type="button" class="ov-size-option ov-add-product" data-product="Revelação normal · A4" data-price="3000" data-detail="20 × 30 cm"><span class="ov-size-name">A4</span><span class="ov-size-dimension">20 × 30 cm</span><span class="ov-size-price">3.000 Kz</span><span class="ov-size-cta">Adicionar <span aria-hidden="true">＋</span></span></button>
+<button type="button" class="ov-size-option ov-add-product" data-product="Revelação normal · A3" data-price="5000" data-detail="30 × 45 cm"><span class="ov-size-name">A3</span><span class="ov-size-dimension">30 × 45 cm</span><span class="ov-size-price">5.000 Kz</span><span class="ov-size-cta">Adicionar <span aria-hidden="true">＋</span></span></button>
+<button type="button" class="ov-size-option ov-add-product" data-product="Revelação normal · A2" data-price="9000" data-detail="40 × 60 cm"><span class="ov-size-name">A2</span><span class="ov-size-dimension">40 × 60 cm</span><span class="ov-size-price">9.000 Kz</span><span class="ov-size-cta">Adicionar <span aria-hidden="true">＋</span></span></button>
+<button type="button" class="ov-size-option ov-add-product" data-product="Revelação normal · A1" data-price="13000" data-detail="50 × 75 cm"><span class="ov-size-name">A1</span><span class="ov-size-dimension">50 × 75 cm</span><span class="ov-size-price">13.000 Kz</span><span class="ov-size-cta">Adicionar <span aria-hidden="true">＋</span></span></button>
+<button type="button" class="ov-size-option ov-add-product" data-product="Revelação normal · A0" data-price="18000" data-detail="60 × 90 cm"><span class="ov-size-name">A0</span><span class="ov-size-dimension">60 × 90 cm</span><span class="ov-size-price">18.000 Kz</span><span class="ov-size-cta">Adicionar <span aria-hidden="true">＋</span></span></button>
+<button type="button" class="ov-size-option ov-add-product" data-product="Revelação normal · A0+" data-price="24000" data-detail="70 × 110 cm"><span class="ov-size-name">A0+</span><span class="ov-size-dimension">70 × 110 cm</span><span class="ov-size-price">24.000 Kz</span><span class="ov-size-cta">Adicionar <span aria-hidden="true">＋</span></span></button>
+</div>
+</div>
+<div class="ov-media-grid" style="flex: 1 1 520px; min-width: 0">
+<img src="revelação de fotos normais/WhatsApp Image 2026-11-15 at 02.32.52.jpeg" alt="Tabela de preços da revelação normal de fotografias" loading="lazy" decoding="async">
+<img src="revelação de fotos normais/WhatsApp Image 2026-11-15 at 02.32.56 (1).jpeg" alt="Fotografia personalizada impressa" loading="lazy" decoding="async">
+<img src="revelação de fotos normais/WhatsApp Image 2026-11-15 at 02.32.56 (2).jpeg" alt="Fotografias reveladas em diferentes formatos" loading="lazy" decoding="async">
+<img src="revelação de fotos normais/WhatsApp Image 2026-11-15 at 02.32.57.jpeg" alt="Fotografias impressas prontas para entrega" loading="lazy" decoding="async">
+</div>
+</div>
+</section>
 
 <!-- 24 horas -->
 <div style="background: #1F3A2B; color: #FFFFFF; padding: 72px 48px">
 <div style="max-width: 1184px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
 <div style="flex: 1 1 320px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(72px, 12vw, 160px); line-height: 0.9; letter-spacing: -0.03em; color: #C08A57">24 horas</div>
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; text-wrap: balance">Pronto em 24 horas, com montagem grátis.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E6DFD2">Envias as fotos, escolhes o formato e o teu pedido fica pronto no prazo prometido, já montado. Os álbuns levam no máximo 5 a 6 dias.</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; text-wrap: balance">Quadros selecionados prontos em 24 horas.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E6DFD2">A revelação normal fica pronta em até 42 horas; os álbuns levam no máximo 5 a 6 dias. Confirmamos o prazo do teu pedido pelo WhatsApp.</p>
 </div>
 </div>
 </div>
@@ -551,8 +606,7 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 <div style="max-width: 1184px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: -0.01em">O que dizem os clientes</h2>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
-<img src="imagens/21-mensagem-de-cliente-no-whatsapp-eu-quem.png" alt="Mensagem de cliente no WhatsApp: Eu quem agradeço, amei o trabalho. Irei recomendar e fazer mais vezes." style="flex: 1 1 280px; min-width: 0; max-width: 480px; width: 100%; height: auto; border-radius: 8px">
-<img src="imagens/22-mensagens-de-cliente-no-whatsapp-mais-um.png" alt="Mensagens de cliente no WhatsApp: Mais uma vez. Amei o vosso trabalho." style="flex: 1 1 280px; min-width: 0; max-width: 480px; width: 100%; height: auto; border-radius: 8px">
+<img src="trabalhos/fotos/testemunho-cliente-01.jpg" alt="Mensagem de cliente a agradecer o quadro personalizado" style="flex: 1 1 280px; min-width: 0; max-width: 480px; width: 100%; height: auto; border-radius: 8px" loading="lazy" decoding="async">
 </div>
 </div>
 </div>
@@ -572,7 +626,7 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px; border-top: 3px solid #10281E; padding-top: 16px">
 <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; color: #8A5A34">Passo 2</div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">Escolhe o formato</h3>
-<p style="margin: 0; line-height: 1.6">Quadro digital, quadro com moldura, polaroid ou álbum.</p>
+<p style="margin: 0; line-height: 1.6">Quadro digital, revelação normal, quadro com moldura, polaroid ou álbum.</p>
 </div>
 
 <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px; border-top: 3px solid #10281E; padding-top: 16px">
@@ -880,7 +934,12 @@ button.ov-size-option{width:100%;text-align:left;cursor:pointer;font-family:inhe
     section.classList.add('ov-section-reveal');
     section.style.setProperty('--ov-section-delay',`${Math.min(index%4,3)*55}ms`);
   });
-  const items = document.querySelectorAll('.ov-reveal,.ov-section-reveal');
+  const media = document.querySelectorAll('.ov-page img');
+  media.forEach((image,index)=>{
+    image.classList.add('ov-media-reveal');
+    image.style.setProperty('--ov-media-delay',`${index%4*45}ms`);
+  });
+  const items = document.querySelectorAll('.ov-reveal,.ov-section-reveal,.ov-media-reveal');
   if (!('IntersectionObserver' in window)) {
     items.forEach(item => item.classList.add('is-visible'));
     return;
