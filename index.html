@@ -532,6 +532,14 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 </div><button type="button" class="ov-cart-add ov-row-add" data-product="Polaroids · Pacote Mega VIP (100 fotos)" data-price="35000" data-detail="Pacote com 100 fotografias polaroid">Adicionar</button>
 
 </div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #F5F1EA; border: 1px solid #D8CFC0; border-radius: 8px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Pacote personalizado</div>
+<p style="margin: 0; line-height: 1.5">Escolhe o número de Polaroides que desejas. Cada foto custa 350 Kz.</p>
+<label for="ov-polaroid-custom-quantity" style="font-size: 14px; font-weight: 600">Número de fotos</label>
+<input id="ov-polaroid-custom-quantity" type="number" min="1" max="999" step="1" value="8" inputmode="numeric" required aria-describedby="ov-polaroid-custom-total" style="width: 100%; max-width: 180px; box-sizing: border-box; border: 1px solid #CFC5B8; border-radius: 6px; padding: 12px; background: #FFFFFF; color: #10281E; font: 400 16px Inter, sans-serif">
+<p id="ov-polaroid-custom-total" aria-live="polite" style="margin: 0; font-weight: 600">8 fotos · 2.800 Kz no total.</p>
+<button id="ov-polaroid-custom-add" type="button" class="ov-cart-add" data-product="Polaroids · Pacote personalizado (8 fotos)" data-price="2800" data-detail="Pacote com 8 fotografias polaroid">Adicionar pacote · 2.800 Kz</button>
+</div>
 <a href="https://wa.me/244954867643?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Olhar%20Vasto." style="display: inline-block; background: #10281E; color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 16px 28px; text-decoration: none; border-radius: 6px; align-self: flex-start">Pedir as minhas polaroids</a>
 </div>
 </div>
@@ -716,6 +724,7 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 <style>
 .ov-cart-add,.ov-checkout-btn{border:0;background:#C08A57;color:#10281E;font:600 14px Inter, sans-serif;padding:13px 18px;border-radius:6px;cursor:pointer;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
 .ov-cart-add:hover,.ov-checkout-btn:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 8px 22px #10281e22}
+.ov-cart-add:disabled{opacity:.5;cursor:not-allowed}
 .ov-cart-add.ov-added::after,.ov-size-option.ov-added::after{content:" ✓"}
 button.ov-size-option{width:100%;text-align:left;cursor:pointer;font-family:inherit}
 .ov-row-add{margin:0 0 10px 0;padding:9px 14px;font-size:13px}
@@ -738,7 +747,33 @@ button.ov-size-option{width:100%;text-align:left;cursor:pointer;font-family:inhe
   const countEl=document.getElementById('ov-cart-count');
   const subtotalEl=document.getElementById('ov-cart-subtotal');
   const money=n=>new Intl.NumberFormat('pt-PT').format(n)+' Kz';
+  const polaroidQuantity=document.getElementById('ov-polaroid-custom-quantity');
+  const polaroidTotal=document.getElementById('ov-polaroid-custom-total');
+  const polaroidAdd=document.getElementById('ov-polaroid-custom-add');
   let cart=[];
+
+  function updatePolaroidPackage(){
+    const quantity=Number(polaroidQuantity.value);
+    const valid=Number.isSafeInteger(quantity)&&quantity>=1&&quantity<=999;
+    polaroidAdd.disabled=!valid;
+    if(!valid){
+      polaroidQuantity.setAttribute('aria-invalid','true');
+      polaroidTotal.textContent='Escolhe um número entre 1 e 999.';
+      polaroidAdd.textContent='Indica uma quantidade válida';
+      return;
+    }
+
+    polaroidQuantity.removeAttribute('aria-invalid');
+    const total=quantity*350;
+    polaroidAdd.dataset.product=`Polaroids · Pacote personalizado (${quantity} fotos)`;
+    polaroidAdd.dataset.price=String(total);
+    polaroidAdd.dataset.detail=`Pacote com ${quantity} fotografias polaroid`;
+    polaroidAdd.textContent=`Adicionar pacote · ${money(total)}`;
+    polaroidTotal.textContent=`${quantity} fotos · ${money(total)} no total.`;
+  }
+
+  polaroidQuantity.addEventListener('input',updatePolaroidPackage);
+  updatePolaroidPackage();
 
   try{
     const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
