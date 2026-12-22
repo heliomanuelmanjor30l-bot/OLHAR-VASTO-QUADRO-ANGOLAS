@@ -78,15 +78,16 @@ a{transition:opacity .18s ease}
 .ov-all-link{display:inline-flex;align-items:center;gap:10px;color:#10281E;text-decoration:none;font-weight:700;border-bottom:1px solid #C08A57;padding-bottom:5px}
 .ov-all-link span{transition:transform .2s ease}
 .ov-all-link:hover span{transform:translateX(5px)}
-.ov-reveal{transition:opacity .7s ease,transform .7s ease}
-.js .ov-reveal{opacity:0;transform:translateY(22px)}
-.js .ov-reveal.is-visible{opacity:1;transform:translateY(0)}
+.ov-reveal,.ov-section-reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .ov-reveal,.js .ov-section-reveal{opacity:0;transform:translateY(22px)}
+.js .ov-reveal.is-visible,.js .ov-section-reveal.is-visible{opacity:1;transform:translateY(0)}
+.js .ov-section-reveal{transition-delay:var(--ov-section-delay,0ms)}
 .ov-work:nth-child(2){transition-delay:.08s}.ov-work:nth-child(3){transition-delay:.16s}.ov-work:nth-child(4){transition-delay:.24s}
 @keyframes ov-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(max-width:900px){.ov-featured{padding:58px 24px}.ov-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-work img{height:290px}}
 @media(max-width:600px){.ov-featured{padding:44px 16px}.ov-gallery{gap:12px}.ov-work img{height:220px}.ov-work figcaption{padding:11px;font-size:12px}.ov-featured-head{align-items:start}}
 @media(max-width:380px){.ov-gallery{grid-template-columns:1fr}.ov-work img{height:280px}}
-@media(prefers-reduced-motion:reduce){.ov-reveal,.ov-work img,.ov-all-link span{transition:none!important}.js .ov-reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ov-reveal,.ov-section-reveal,.ov-work img,.ov-all-link span{transition:none!important}.js .ov-reveal,.js .ov-section-reveal{opacity:1;transform:none}}
 /* Opcoes de tamanho dos quadros: cada linha abre o WhatsApp com o pedido identificado */
 .ov-size-option{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;border:1px solid transparent;border-radius:8px;background:#EBE4D8;color:#10281E;text-decoration:none;transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;position:relative;overflow:hidden}
 .ov-size-option:hover,.ov-size-option:focus-visible{transform:translateY(-3px);background:#F5F1EA;border-color:#C08A57;box-shadow:0 10px 24px rgba(16,40,30,.12);color:#10281E;outline:none}
@@ -134,7 +135,7 @@ body>div:first-of-type{background:linear-gradient(180deg,#0B1B14 0%,#12271D 36%,
 
 </head>
 <body>
-<div style="background: #F5F1EA; color: #10281E; font-family: 'Inter', system-ui, sans-serif; display: flex; flex-direction: column">
+<div class="ov-page" style="background: #F5F1EA; color: #10281E; font-family: 'Inter', system-ui, sans-serif; display: flex; flex-direction: column">
 
 <!-- Abertura da marca -->
 <section class="ov-opening" aria-label="Olhar Vasto Angola">
@@ -874,7 +875,12 @@ button.ov-size-option{width:100%;text-align:left;cursor:pointer;font-family:inhe
 <script>
 (function(){
   document.documentElement.classList.add('js');
-  const items = document.querySelectorAll('.ov-reveal');
+  const sections = document.querySelectorAll('.ov-page > :not(style):not(script):not(.ov-cart-fab):not(.ov-cart-backdrop):not(.ov-cart-panel)');
+  sections.forEach((section,index)=>{
+    section.classList.add('ov-section-reveal');
+    section.style.setProperty('--ov-section-delay',`${Math.min(index%4,3)*55}ms`);
+  });
+  const items = document.querySelectorAll('.ov-reveal,.ov-section-reveal');
   if (!('IntersectionObserver' in window)) {
     items.forEach(item => item.classList.add('is-visible'));
     return;
